@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hexplain"
+version = "0.1.0"
+description = "Explain hexadecimal strings in plain language: valid or not and why, decoded UTF-8 text, magic-byte file type, CSS color, MAC address, integer values, and fixes for common mistakes. English/Indonesian, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Zainal Nuzuli" },
+]
+keywords = ["hex", "hexadecimal", "decoder", "magic-bytes", "color", "cli", "plain-language", "indonesian"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+hexplain = "hexplain.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Nuzuli/hexplain"
+Repository = "https://github.com/Nuzuli/hexplain"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
